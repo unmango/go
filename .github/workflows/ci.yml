@@ -21,7 +21,7 @@ jobs:
 
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: unstoppablemango
+          name: unmango
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           useDaemon: false
 
@@ -43,7 +43,7 @@ jobs:
 
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: unstoppablemango
+          name: unmango
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           useDaemon: false
 
@@ -60,7 +60,7 @@ jobs:
 
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: unstoppablemango
+          name: unmango
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           useDaemon: false
 
@@ -73,7 +73,9 @@ jobs:
       - run: git diff --exit-code nix/gomod2nix.toml
 
   nix:
-    uses: unmango/ci/.github/workflows/nix-ci.yml@30ae545a17dc3cd88663c8d0aa92ae374b62779c
+    uses: unmango/ci/.github/workflows/nix-ci.yml@c1df47b24dbe18bb0c8109c0a8d19ca416b073fa
+    with:
+      cachix-cache: unmango
     permissions:
       checks: read
       contents: read
@@ -95,6 +97,7 @@ jobs:
       - uses: unmango/actions/setup-nix@e8bbcbd12a2c521c5cb36957c00a7a8f4fe2e766 # v2.0.0
         with:
           github_access_token: ${{ github.token }}
+          cachix_name: unmango
 
       - run: nix develop -c make test
 
@@ -117,6 +120,7 @@ jobs:
       - uses: unmango/actions/setup-nix@e8bbcbd12a2c521c5cb36957c00a7a8f4fe2e766 # v2.0.0
         with:
           github_access_token: ${{ github.token }}
+          cachix_name: unmango
 
       - run: nix develop -c make tidy
       - run: git diff --exit-code nix/gomod2nix.toml
